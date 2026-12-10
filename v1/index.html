@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мебельные технологии — кухни и мебель на заказ в Екатеринбурге (Вариант 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0c0f0d;
+      --black-2: #141916;
+      --black-3: #1c231f;
+      --white: #ffffff;
+      --off-white: #f5f7f5;
+      --green: #1f7a44;
+      --green-bright: #2da65e;
+      --green-soft: rgba(45, 166, 94, 0.12);
+      --text-dark: #0e1210;
+      --text-muted-dark: #546058;
+      --text-light: #ffffff;
+      --text-muted-light: rgba(255, 255, 255, 0.68);
+      --line-dark: rgba(14, 18, 16, 0.12);
+      --line-light: rgba(255, 255, 255, 0.14);
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1320px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--black); color: var(--text-dark); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; background: var(--white); line-height: 1.55; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-bright); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; flex-shrink: 0; }
+    .eyebrow--on-light { color: var(--green); }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; }
+    .section-title { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; margin-top: 18px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 54px; padding: 0 30px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease); white-space: nowrap; }
+    .btn--green { background: var(--green); color: var(--white); border: 1px solid var(--green); }
+    .btn--green:hover { background: var(--green-bright); border-color: var(--green-bright); }
+    .btn--outline-light { background: transparent; color: var(--white); border: 1px solid rgba(255, 255, 255, 0.42); }
+    .btn--outline-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .btn--black { background: var(--black); color: var(--white); border: 1px solid var(--black); }
+    .btn--black:hover { background: var(--green); border-color: var(--green); }
+
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 80px; display: flex; align-items: center; background: rgba(12, 15, 13, 0.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: var(--white); transition: background 0.3s var(--ease); }
+    .header.is-scrolled { background: rgba(12, 15, 13, 0.96); }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .brand__logo-wrap { display: flex; align-items: center; justify-content: center; height: 40px; padding: 6px 10px; background: var(--white); }
+    .brand__logo { height: 26px; width: auto; }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav__link { font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.86); position: relative; padding: 6px 0; white-space: nowrap; transition: color 0.2s; }
+    .nav__link:hover { color: var(--white); }
+    .header__actions { display: flex; align-items: center; gap: 20px; }
+    .header__phone { font-family: var(--font-display); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--white); white-space: nowrap; }
+    .header__cta { height: 42px; padding: 0 20px; font-size: 11px; }
+    .burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .mobile-menu { position: fixed; inset: 80px 0 0 0; background: var(--black); color: var(--white); z-index: 99; padding: 36px 24px; display: none; flex-direction: column; justify-content: space-between; }
+    .mobile-menu.is-open { display: flex; }
+    .mobile-menu__links { display: flex; flex-direction: column; gap: 22px; }
+    .mobile-menu__links a { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--line-light); padding-bottom: 14px; }
+
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; background: var(--black); color: var(--white); padding-top: 120px; overflow: hidden; }
+    .hero__bg { position: absolute; inset: 0; z-index: 0; }
+    .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.62) contrast(1.06); transform: scale(1.02); }
+    .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 15, 13, 0.65) 0%, rgba(12, 15, 13, 0.22) 45%, rgba(12, 15, 13, 0.88) 100%), linear-gradient(90deg, rgba(12, 15, 13, 0.82) 0%, rgba(12, 15, 13, 0.34) 55%, rgba(12, 15, 13, 0.12) 100%); }
+    .hero__content { position: relative; z-index: 2; padding: clamp(48px, 7vh, 88px) 0 48px; }
+    .hero__grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: end; }
+    .hero__title { font-size: clamp(34px, 5vw, 64px); line-height: 1.06; letter-spacing: 0.03em; font-weight: 500; margin-top: 22px; max-width: 780px; }
+    .hero__title span { color: var(--green-bright); }
+    .hero__lead { margin-top: 24px; font-size: clamp(15px, 1.3vw, 18px); color: rgba(255, 255, 255, 0.8); max-width: 560px; font-weight: 300; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .hero__side-card { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(12, 15, 13, 0.72); backdrop-filter: blur(14px); padding: 28px 30px; }
+    .hero__side-label { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 18px; }
+    .hero__specs { display: grid; gap: 16px; }
+    .hero__spec { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .hero__spec:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero__spec-k { font-size: 13px; color: rgba(255, 255, 255, 0.66); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-display); }
+    .hero__spec-v { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--white); white-space: nowrap; }
+
+    .hero__strip { position: relative; z-index: 2; border-top: 1px solid rgba(255, 255, 255, 0.16); background: rgba(12, 15, 13, 0.85); }
+    .hero__strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .hero__strip-item { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; border-right: 1px solid rgba(255, 255, 255, 0.12); transition: background 0.25s var(--ease); }
+    .hero__strip-item:first-child { padding-left: 0; }
+    .hero__strip-item:last-child { border-right: none; padding-right: 0; }
+    .hero__strip-item:hover { background: rgba(45, 166, 94, 0.08); }
+    .hero__strip-title { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .hero__strip-sub { font-size: 12px; color: rgba(255, 255, 255, 0.58); margin-top: 4px; }
+    .hero__strip-arrow { color: var(--green-bright); font-size: 18px; }
+
+    .principles { background: var(--white); color: var(--text-dark); border-bottom: 1px solid var(--line-dark); }
+    .principles__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .principle { display: flex; align-items: flex-start; gap: 20px; padding: 44px 32px; border-right: 1px solid var(--line-dark); }
+    .principle:first-child { padding-left: 0; }
+    .principle:last-child { border-right: none; padding-right: 0; }
+    .principle__icon { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--green); color: var(--green); }
+    .principle__title { font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); }
+    .principle__text { margin-top: 8px; font-size: 14px; color: var(--text-muted-dark); }
+
+    .portfolio { background: var(--black); color: var(--white); padding: clamp(72px, 9vw, 120px) 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
+    .section-head__desc { max-width: 460px; font-size: 15px; color: var(--text-muted-light); }
+    .portfolio__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-card { position: relative; display: flex; flex-direction: column; background: var(--black-2); border: 1px solid var(--line-light); overflow: hidden; transition: border-color 0.3s var(--ease); }
+    .project-card:hover { border-color: var(--green-bright); }
+    .project-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--black-3); }
+    .project-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .project-card:hover .project-card__media img { transform: scale(1.05); }
+    .project-card__tag { position: absolute; top: 16px; left: 16px; padding: 6px 12px; background: rgba(12, 15, 13, 0.84); border: 1px solid rgba(255, 255, 255, 0.16); font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); }
+    .project-card__body { padding: 22px 24px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex: 1; }
+    .project-card__title { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); }
+    .project-card__desc { margin-top: 8px; font-size: 13px; color: var(--text-muted-light); }
+    .project-card__arrow { width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-light); color: var(--green-bright); }
+
+    .metrics { background: var(--white); color: var(--black); padding: clamp(64px, 7vw, 96px) 0; border-bottom: 1px solid var(--line-dark); }
+    .metrics__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .metric { border-left: 2px solid var(--green); padding-left: 22px; }
+    .metric__val { font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--black); }
+    .metric__val span { color: var(--green); }
+    .metric__label { margin-top: 14px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted-dark); line-height: 1.45; }
+
+    .catalog { background: var(--off-white); color: var(--black); padding: clamp(72px, 9vw, 120px) 0; }
+    .catalog__wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: stretch; margin-top: 44px; }
+    .catalog__list { display: flex; flex-direction: column; border-top: 1px solid var(--line-dark); }
+    .catalog__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line-dark); text-align: left; transition: background 0.2s, padding-left 0.25s var(--ease); }
+    .catalog__item:hover { background: rgba(31, 122, 68, 0.06); padding-left: 26px; }
+    .catalog__item.is-active { background: var(--black); color: var(--white); padding-left: 26px; border-bottom-color: var(--black); }
+    .catalog__item-left { display: flex; align-items: baseline; gap: 16px; }
+    .catalog__num { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--green); }
+    .catalog__item.is-active .catalog__num { color: var(--green-bright); }
+    .catalog__name { font-family: var(--font-display); font-size: 16px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+    .catalog__arrow { font-size: 16px; color: var(--green); }
+    .catalog__item.is-active .catalog__arrow { color: var(--green-bright); }
+    .catalog__preview { position: relative; background: var(--black); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-height: 500px; }
+    .catalog__preview-media { position: relative; flex: 1; min-height: 330px; overflow: hidden; }
+    .catalog__preview-media img { width: 100%; height: 100%; object-fit: cover; }
+    .catalog__preview-info { padding: 28px 32px; border-top: 1px solid var(--line-light); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .catalog__preview-title { font-family: var(--font-display); font-size: 22px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .catalog__preview-desc { margin-top: 8px; font-size: 14px; color: var(--text-muted-light); max-width: 420px; }
+
+    .process { background: var(--white); color: var(--black); padding: clamp(72px, 9vw, 120px) 0; border-bottom: 1px solid var(--line-dark); }
+    .compare { position: relative; margin-top: 44px; aspect-ratio: 16 / 9; max-height: 620px; width: 100%; overflow: hidden; border: 1px solid var(--line-dark); background: var(--off-white); user-select: none; touch-action: none; cursor: ew-resize; }
+    .compare__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .compare__before { position: absolute; inset: 0; overflow: hidden; background: var(--white); clip-path: inset(0 50% 0 0); }
+    .compare__before img { width: 100%; height: 100%; object-fit: cover; }
+    .compare__divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--green); transform: translateX(-50%); pointer-events: none; }
+    .compare__handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; background: var(--black); border: 2px solid var(--green-bright); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .compare__badge { position: absolute; bottom: 20px; padding: 8px 14px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }
+    .compare__badge--left { left: 20px; background: var(--white); color: var(--black); border: 1px solid var(--line-dark); }
+    .compare__badge--right { right: 20px; background: var(--black); color: var(--white); border: 1px solid var(--green-bright); }
+
+    .factory { background: var(--black); color: var(--white); }
+    .factory__banner { position: relative; height: clamp(280px, 38vw, 460px); overflow: hidden; border-bottom: 1px solid var(--line-light); }
+    .factory__banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.76) contrast(1.06); }
+    .factory__body { padding: clamp(64px, 8vw, 108px) 0; }
+    .factory__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+    .factory__text { margin-top: 22px; font-size: 16px; color: var(--text-muted-light); max-width: 540px; }
+    .factory__list { display: grid; border-top: 1px solid var(--line-light); }
+    .factory__row { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-light); align-items: start; }
+    .factory__idx { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--green-bright); padding-top: 3px; }
+    .factory__row-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+    .factory__row-desc { margin-top: 6px; font-size: 14px; color: var(--text-muted-light); }
+
+    .consult { background: var(--white); color: var(--black); padding: clamp(72px, 9vw, 120px) 0; }
+    .consult__box { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--black); background: var(--white); }
+    .consult__media { position: relative; min-height: 440px; background: var(--black); overflow: hidden; }
+    .consult__media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.84); }
+    .consult__media-caption { position: absolute; left: 28px; right: 28px; bottom: 28px; padding: 20px 22px; background: rgba(12, 15, 13, 0.86); border-left: 3px solid var(--green-bright); color: var(--white); }
+    .consult__media-caption strong { display: block; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .consult__media-caption span { display: block; margin-top: 6px; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+    .consult__form-wrap { padding: clamp(32px, 4.5vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+    .consult__lead { margin-top: 16px; font-size: 15px; color: var(--text-muted-dark); }
+    .form { margin-top: 32px; display: grid; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted-dark); }
+    .field input { height: 52px; padding: 0 16px; border: 1px solid rgba(14, 18, 16, 0.24); background: var(--white); font-family: var(--font-body); font-size: 15px; color: var(--black); outline: none; }
+    .field input:focus { border-color: var(--green); }
+    .form__note { font-size: 12px; color: var(--text-muted-dark); line-height: 1.5; }
+    .form__note a { color: var(--green); text-decoration: underline; }
+    .form__success { display: none; margin-top: 14px; padding: 16px 18px; background: var(--green-soft); border-left: 3px solid var(--green); font-size: 14px; color: var(--black); }
+    .form__success.is-visible { display: block; }
+
+    .footer { background: var(--black); color: var(--white); padding: 64px 0 40px; border-top: 1px solid var(--line-light); }
+    .footer__top { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 48px; border-bottom: 1px solid var(--line-light); }
+    .footer__col-label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-bright); }
+    .footer__col-sub { margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, 0.54); text-transform: uppercase; letter-spacing: 0.08em; }
+    .footer__col-val { display: inline-block; margin-top: 14px; font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--white); }
+    .footer__bottom { padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; color: rgba(255, 255, 255, 0.5); letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--font-display); }
+
+    @media (max-width: 1100px) {
+      .nav, .header__phone { display: none; }
+      .burger { display: inline-flex; }
+      .hero__grid, .catalog__wrap, .factory__grid, .consult__box { grid-template-columns: 1fr; }
+      .portfolio__grid, .metrics__grid, .footer__top { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .header { height: 68px; }
+      .header__cta { display: none; }
+      .hero__strip-grid, .principles__grid, .portfolio__grid, .metrics__grid, .footer__top { grid-template-columns: 1fr; }
+      .hero__strip-item, .principle { border-right: none; border-bottom: 1px solid var(--line-light); padding: 18px 0; }
+      .principle { border-bottom-color: var(--line-dark); padding: 28px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .compare { aspect-ratio: 4 / 3; }
+      .consult__media { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="Мебельные технологии">
+        <span class="brand__logo-wrap">
+          <img class="brand__logo" src="https://mt-group-mebel.ru/assets/logo.svg" alt="Мебельные технологии" />
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#catalog">Направления</a>
+        <a class="nav__link" href="#portfolio">Портфолио</a>
+        <a class="nav__link" href="#process">Проект</a>
+        <a class="nav__link" href="#factory">Производство</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79955653777">+7 995 565-37-77</a>
+        <a class="btn btn--green header__cta" href="#consult">Рассчитать проект ↗</a>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="0" y1="1" x2="20" y2="1" /><line x1="0" y1="7" x2="20" y2="7" /><line x1="0" y1="13" x2="20" y2="13" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__links">
+      <a href="#catalog">Направления</a><a href="#portfolio">Портфолио</a><a href="#process">Проект</a><a href="#factory">Производство</a><a href="#consult">Рассчитать стоимость</a><a href="#contacts">Контакты</a>
+    </div>
+    <div>
+      <a href="tel:+79955653777" style="display:block;font-family:var(--font-display);font-size:20px;margin-bottom:16px;">+7 995 565-37-77</a>
+      <a href="#consult" class="btn btn--green" style="width:100%;">Рассчитать проект ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <img src="https://mt-group-mebel.ru/assets/island-sequence/poster.webp" alt="Светлая кухня с островом от Мебельных технологий" />
+      </div>
+      <div class="container hero__content">
+        <div class="hero__grid">
+          <div>
+            <div class="eyebrow">Собственное производство в Екатеринбурге</div>
+            <h1 class="hero__title">Более 20 лет<br />делаем мебель<br /><span>на заказ</span></h1>
+            <p class="hero__lead">Кухни, шкафы и мебель для дома и бизнеса по вашим размерам. Свой цех в Екатеринбурге на Косотурской, 5/1 — без посредников и скрытых наценок.</p>
+            <div class="hero__actions">
+              <a class="btn btn--green" href="#consult">Рассчитать стоимость →</a>
+              <a class="btn btn--outline-light" href="#portfolio">Смотреть проекты ↗</a>
+            </div>
+          </div>
+          <aside class="hero__side-card">
+            <div class="hero__side-label">— Ориентиры по проекту</div>
+            <div class="hero__specs">
+              <div class="hero__spec"><span class="hero__spec-k">Кухня</span><span class="hero__spec-v">от 190 000 ₽</span></div>
+              <div class="hero__spec"><span class="hero__spec-k">Погонный метр</span><span class="hero__spec-v">от 75 000 ₽</span></div>
+              <div class="hero__spec"><span class="hero__spec-k">Срок в среднем</span><span class="hero__spec-v">20 раб. дней</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="hero__strip">
+        <div class="container hero__strip-grid">
+          <a class="hero__strip-item" href="#catalog" data-select-cat="0"><div><div class="hero__strip-title">Для дома</div><div class="hero__strip-sub">Кухни, шкафы, гардеробные, детские, ванные</div></div><span class="hero__strip-arrow">↗</span></a>
+          <a class="hero__strip-item" href="#catalog" data-select-cat="6"><div><div class="hero__strip-title">Для бизнеса</div><div class="hero__strip-sub">Офисная мебель и торговое оборудование</div></div><span class="hero__strip-arrow">↗</span></a>
+          <a class="hero__strip-item" href="#factory"><div><div class="hero__strip-title">Визит в цех</div><div class="hero__strip-sub">Косотурская, 5/1 — образцы фасадов и фурнитуры</div></div><span class="hero__strip-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="container principles__grid">
+        <div class="principle"><div class="principle__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" /></svg></div><div><div class="principle__title">Свой цех в Екатеринбурге</div><p class="principle__text">Производим мебель сами на Косотурской, 5/1 и показываем производство до запуска заказа.</p></div></div>
+        <div class="principle"><div class="principle__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="9" y1="10" x2="9" y2="20" /></svg></div><div><div class="principle__title">Фасады и фурнитура вживую</div><p class="principle__text">Подбираем материалы, кромку и механизмы вместе с вами. Цену называем до замера.</p></div></div>
+        <div class="principle"><div class="principle__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l5 5L20 7" /></svg></div><div><div class="principle__title">Доставка и сборка под ключ</div><p class="principle__text">Проект уходит в цех только после вашего согласия. Доставляем и аккуратно собираем на объекте.</p></div></div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Наши работы</div><h2 class="section-title">Реализованные проекты<br />в ваших домах</h2></div>
+          <p class="section-head__desc">Фотографии кухонь, шкафов, детских и коммерческих пространств после установки у клиентов в Екатеринбурге.</p>
+        </div>
+        <div class="portfolio__grid">
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/kuhni/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/client-portfolio/kuhnya-1200.webp" alt="Угловая белая кухня" loading="lazy" /><span class="project-card__tag">Кухни</span></div><div class="project-card__body"><div><h3 class="project-card__title">Угловая белая кухня</h3><p class="project-card__desc">Фасады с филёнкой, подсветка рабочей зоны, встроенная техника. От 75 000 ₽/м.</p></div><span class="project-card__arrow">↗</span></div></a>
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/shkafy/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/client-portfolio/shkafy-1200.webp" alt="Шкафы" loading="lazy" /><span class="project-card__tag">Шкафы</span></div><div class="project-card__body"><div><h3 class="project-card__title">Шкафы в прихожей</h3><p class="project-card__desc">Встроенные шкафы с зеркальными дверями по точным размерам ниши.</p></div><span class="project-card__arrow">↗</span></div></a>
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/detskie/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/client-portfolio/detskaya-1200.webp" alt="Детская" loading="lazy" /><span class="project-card__tag">Детская</span></div><div class="project-card__body"><div><h3 class="project-card__title">Детская зона у окна</h3><p class="project-card__desc">Рабочий стол с тумбами и системами хранения под геометрию комнаты.</p></div><span class="project-card__arrow">↗</span></div></a>
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/mebel-dlya-vannoy/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/client-portfolio/vannaya-1200.webp" alt="Ванная" loading="lazy" /><span class="project-card__tag">Ванная</span></div><div class="project-card__body"><div><h3 class="project-card__title">Мебель для ванной</h3><p class="project-card__desc">Тёмная тумба под раковину из влагостойких материалов с точной подгонкой.</p></div><span class="project-card__arrow">↗</span></div></a>
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/ofisnaya-mebel/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/live-51135cf9e0-category5.webp" alt="Офисная мебель" loading="lazy" /><span class="project-card__tag">Офисы</span></div><div class="project-card__body"><div><h3 class="project-card__title">Офисная мебель</h3><p class="project-card__desc">Рабочие места, переговорные и кабинеты руководителей под планировку офиса.</p></div><span class="project-card__arrow">↗</span></div></a>
+          <a class="project-card" href="https://mt-group-mebel.ru/portfolio/torgovoe-oborudovanie/" target="_blank" rel="noopener"><div class="project-card__media"><img src="https://mt-group-mebel.ru/assets/live-a25824dc57-category6.webp" alt="Торговое оборудование" loading="lazy" /><span class="project-card__tag">Ритейл</span></div><div class="project-card__body"><div><h3 class="project-card__title">Торговое оборудование</h3><p class="project-card__desc">Стойки, витрины и меблировка для магазинов и коммерческих пространств.</p></div><span class="project-card__arrow">↗</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="container metrics__grid">
+        <div class="metric"><div class="metric__val">20<span>+</span></div><div class="metric__label">Лет делаем мебель<br />на заказ</div></div>
+        <div class="metric"><div class="metric__val"><span>от</span> 190 <span>тыс. ₽</span></div><div class="metric__label">Стоимость кухни<br />по вашим размерам</div></div>
+        <div class="metric"><div class="metric__val">20 <span>дней</span></div><div class="metric__label">Средний срок изготовления<br />в нашем цехе</div></div>
+        <div class="metric"><div class="metric__val">100<span>%</span></div><div class="metric__label">Собственное производство<br />и сборка без посредников</div></div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow--on-light">Наши направления</div><h2 class="section-title">Мебель для каждого<br />пространства</h2></div>
+          <p class="section-head__desc" style="color: var(--text-muted-dark);">8 направлений для жилых и коммерческих интерьеров. Выберите категорию, чтобы посмотреть детали.</p>
+        </div>
+        <div class="catalog__wrap">
+          <div class="catalog__list" id="catalogList"></div>
+          <div class="catalog__preview">
+            <div class="catalog__preview-media"><img id="previewImg" src="https://mt-group-mebel.ru/assets/ai-kitchen-hero-640.webp" alt="Кухни" /></div>
+            <div class="catalog__preview-info">
+              <div><h3 class="catalog__preview-title" id="previewTitle">Кухни</h3><p class="catalog__preview-desc" id="previewDesc">Метр от 75 000 ₽, в среднем 20 рабочих дней.</p></div>
+              <a class="btn btn--green" id="previewLink" href="https://mt-group-mebel.ru/store/kuhni/" target="_blank" rel="noopener">Подробнее ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow--on-light">Точность до миллиметра</div><h2 class="section-title">От эскиза к визуализации<br />без посредников</h2></div>
+          <p class="section-head__desc" style="color: var(--text-muted-dark);">Передвиньте разделитель, чтобы сравнить рабочий эскиз и финальную визуализацию.</p>
+        </div>
+        <div class="compare" id="compareBox">
+          <img class="compare__img" src="https://mt-group-mebel.ru/assets/comparison-front/render.webp" alt="Визуализация" />
+          <div class="compare__before" id="compareBefore"><img src="https://mt-group-mebel.ru/assets/comparison-front/sketch-aligned.svg" alt="Эскиз" /></div>
+          <div class="compare__divider" id="compareDivider"><div class="compare__handle">↔</div></div>
+          <span class="compare__badge compare__badge--left">Эскиз</span>
+          <span class="compare__badge compare__badge--right">Визуализация</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="factory" id="factory">
+      <div class="factory__banner"><img src="https://mt-group-mebel.ru/assets/factory-workshop-v1.webp" alt="Производство" loading="lazy" /></div>
+      <div class="factory__body">
+        <div class="container factory__grid">
+          <div>
+            <div class="eyebrow">Собственное производство</div>
+            <h2 class="section-title">Производство и контроль<br />качества в Екатеринбурге</h2>
+            <p class="factory__text">Приезжайте в цех на ул. Косотурская, 5/1: покажем фасады, кромку и фурнитуру, из которых соберём вашу мебель.</p>
+            <div style="margin-top:32px;"><a class="btn btn--green" href="#consult">Записаться в цех ↗</a></div>
+          </div>
+          <div class="factory__list">
+            <div class="factory__row"><span class="factory__idx">01</span><div><div class="factory__row-title">Прямое производство</div><p class="factory__row-desc">Работаем без посредников и салонных наценок.</p></div></div>
+            <div class="factory__row"><span class="factory__idx">02</span><div><div class="factory__row-title">Образцы материалов вживую</div><p class="factory__row-desc">Оцените оттенки фасадов, кромку и фурнитуру до договора.</p></div></div>
+            <div class="factory__row"><span class="factory__idx">03</span><div><div class="factory__row-title">Сборка своими мастерами</div><p class="factory__row-desc">Доставка и аккуратный монтаж у вас дома.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult" id="consult">
+      <div class="container">
+        <div class="consult__box">
+          <div class="consult__media">
+            <img src="https://mt-group-mebel.ru/assets/contact-scene-v2.webp" alt="Интерьер" loading="lazy" />
+            <div class="consult__media-caption"><strong>Цену называем до замера</strong><span>Перезвоним с 9:00 до 18:00 и сделаем предварительный расчёт.</span></div>
+          </div>
+          <div class="consult__form-wrap">
+            <div class="eyebrow eyebrow--on-light">Предварительный расчёт</div>
+            <h2 class="section-title">Рассчитаем<br />стоимость</h2>
+            <p class="consult__lead">Метр кухни — от 75 000 ₽. Оставьте контакты — подготовим расчёт без обязательств.</p>
+            <form class="form" id="consultForm">
+              <div class="field"><label for="clientName">Ваше имя</label><input id="clientName" type="text" placeholder="Например, Михаил" required /></div>
+              <div class="field"><label for="clientPhone">Телефон</label><input id="clientPhone" type="tel" placeholder="+7 (___) ___-__-__" required /></div>
+              <button class="btn btn--black" type="submit" style="width:100%;">Получить расчёт ↗</button>
+              <div class="form__success" id="formSuccess">Заявка принята в демо-режиме. Тел: +7 995 565-37-77.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__top">
+        <div><a href="#hero" class="brand"><span class="brand__logo-wrap"><img class="brand__logo" src="https://mt-group-mebel.ru/assets/logo.svg" alt="Мебельные технологии" /></span></a></div>
+        <div><div class="footer__col-label">— Телефон</div><div class="footer__col-sub">Пн–Пт · 9:00 – 18:00</div><a class="footer__col-val" href="tel:+79955653777">+7 995 565-37-77</a></div>
+        <div><div class="footer__col-label">— E-mail</div><div class="footer__col-sub">Расчёт и проекты</div><a class="footer__col-val" href="mailto:mt-group.mebel@mail.ru">mt-group.mebel@mail.ru</a></div>
+        <div><div class="footer__col-label">— Производство</div><div class="footer__col-sub">Екатеринбург</div><span class="footer__col-val">ул. Косотурская, 5/1</span></div>
+      </div>
+      <div class="footer__bottom"><span>© 2026 · Мебельные технологии</span><a href="https://mt-group-mebel.ru/privacy-policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 40), { passive: true });
+    document.getElementById('burgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('is-open'));
+    const categories = [
+      { title: 'Кухни', desc: 'Метр от 75 000 ₽, в среднем 20 рабочих дней.', img: 'https://mt-group-mebel.ru/assets/ai-kitchen-hero-640.webp', url: 'https://mt-group-mebel.ru/store/kuhni/' },
+      { title: 'Шкафы', desc: 'Встроенные и отдельно стоящие шкафы по вашим размерам.', img: 'https://mt-group-mebel.ru/assets/ai-wardrobe-1024.webp', url: 'https://mt-group-mebel.ru/store/shkafy/' },
+      { title: 'Гардеробные', desc: 'Полки, штанги и ящики под ваши вещи.', img: 'https://mt-group-mebel.ru/assets/ai-closet-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/' },
+      { title: 'Прихожие', desc: 'Системы хранения верхней одежды и обуви.', img: 'https://mt-group-mebel.ru/assets/ai-entryway-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/shkafy/' },
+      { title: 'Детские', desc: 'Рабочие столы у окна, шкафы и системы хранения.', img: 'https://mt-group-mebel.ru/assets/ai-childroom-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/detskie/' },
+      { title: 'Мебель для ванной', desc: 'Тумбы под раковину и пеналы из влагостойких материалов.', img: 'https://mt-group-mebel.ru/assets/ai-bathroom-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/mebel-dlya-vannoy/' },
+      { title: 'Офисная мебель', desc: 'Рабочие места, переговорные зоны и кабинеты.', img: 'https://mt-group-mebel.ru/assets/ai-office-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/ofisnaya-mebel/' },
+      { title: 'Торговое оборудование', desc: 'Оборудование для магазинов и коммерческих пространств.', img: 'https://mt-group-mebel.ru/assets/ai-retail-1024.webp', url: 'https://mt-group-mebel.ru/portfolio/torgovoe-oborudovanie/' }
+    ];
+    const listEl = document.getElementById('catalogList');
+    function selectCategory(index) {
+      const cat = categories[index] || categories[0];
+      listEl.querySelectorAll('.catalog__item').forEach((b, i) => b.classList.toggle('is-active', i === index));
+      document.getElementById('previewImg').src = cat.img;
+      document.getElementById('previewTitle').textContent = cat.title;
+      document.getElementById('previewDesc').textContent = cat.desc;
+      document.getElementById('previewLink').href = cat.url;
+    }
+    categories.forEach((cat, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'catalog__item' + (i === 0 ? ' is-active' : '');
+      btn.innerHTML = `<span class="catalog__item-left"><span class="catalog__num">${String(i + 1).padStart(2, '0')}</span><span class="catalog__name">${cat.title}</span></span><span class="catalog__arrow">→</span>`;
+      btn.addEventListener('click', () => selectCategory(i));
+      listEl.appendChild(btn);
+    });
+    const compareBox = document.getElementById('compareBox');
+    let drag = false;
+    function upd(x) {
+      const r = compareBox.getBoundingClientRect();
+      const p = Math.max(5, Math.min(95, ((x - r.left) / r.width) * 100));
+      document.getElementById('compareBefore').style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      document.getElementById('compareDivider').style.left = `${p}%`;
+    }
+    compareBox.addEventListener('pointerdown', e => { drag = true; compareBox.setPointerCapture(e.pointerId); upd(e.clientX); });
+    compareBox.addEventListener('pointermove', e => { if (drag) upd(e.clientX); });
+    compareBox.addEventListener('pointerup', () => drag = false);
+    document.getElementById('consultForm').addEventListener('submit', e => { e.preventDefault(); document.getElementById('formSuccess').classList.add('is-visible'); });
+  </script>
+</body>
+</html>
